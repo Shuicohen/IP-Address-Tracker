@@ -7,7 +7,8 @@ import axios from "axios";
  */
 export const fetchIPDetails = async (ipAddress) => {
   try {
-    const response = await axios.get(`https://ip-address-tracker-410z.onrender.com/api/ip/${ipAddress}`);
+    const target = ipAddress ? encodeURIComponent(ipAddress) : 'me';
+    const response = await axios.get(`/api/ip/${target}`);
     return response.data;
   } catch (error) {
     console.error("Error fetching IP details:", error);
